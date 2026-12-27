@@ -265,13 +265,13 @@ text-gray-600
 
 
 
-<div className="flex gap-2 items-center">
+  {Number(product.rating) > 0 && (<div className="flex gap-2 items-center">
 
 <Star size={18} fill="currentColor"/>
 
 {product.rating}
 
-</div>
+</div>)}
 
 
 </div>
