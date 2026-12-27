@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 
 
-const SITE_URL = "https://lombok-piknik.vercel.app";
+const SITE_URL = "https://lombokawesometour.com";
 
 
 const staticPages = [
