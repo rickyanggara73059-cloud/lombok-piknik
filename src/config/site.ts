@@ -10,7 +10,7 @@ export const SITE = {
   email: "rinjaniawesome123@gmail.com",
 
   // Website
-  website: "https://lombok-piknik.vercel.app/", // production canonical host
+  website: "https://lombokawesometour.com/", // production canonical host
   address: "Lombok, West Nusa Tenggara, Indonesia",
   googleMaps: "https://maps.app.goo.gl/RxqxMVLPiyZVMaa88?g_st=ac",
 
