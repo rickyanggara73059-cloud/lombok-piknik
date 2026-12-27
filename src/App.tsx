@@ -27,7 +27,7 @@ import { productSchema } from "./config/productSchema";
 function Home() {
   return (
     <>
-      <Hero />
+      <Helmet><link rel="canonical" href="https://lombokawesometour.com/" /></Helmet><Hero />
       <TourSection />
       <Gallery />
       <Testimonials />
