@@ -1,16 +1,16 @@
 import { responsivePhotos } from "../data/responsivePhotos";
 
 const widths = [320, 480, 640, 768, 960, 1280, 1600];
-function unsplashVariant(src: string, width: number) {
+function unsplashVariant(src: string, width: number, quality: number) {
   const url = new URL(src);
   url.searchParams.set("w", String(width));
   url.searchParams.set("fit", "max");
   url.searchParams.set("fm", "webp");
-  url.searchParams.set("q", "78");
+  url.searchParams.set("q", String(quality));
   return url.href;
 }
 
-export function responsivePhoto(src: string | undefined | null, sizes: string) {
+export function responsivePhoto(src: string | undefined | null, sizes: string, quality = 78) {
   const photo = src ? responsivePhotos[src] : undefined;
   if (photo) {
     const { fallbackSrc, ...attributes } = photo;
@@ -18,8 +18,8 @@ export function responsivePhoto(src: string | undefined | null, sizes: string) {
   }
   if (src?.startsWith("https://images.unsplash.com/")) {
     return {
-      src: unsplashVariant(src, 640),
-      srcSet: widths.map(width => `${unsplashVariant(src, width)} ${width}w`).join(", "),
+      src: unsplashVariant(src, 640, quality),
+      srcSet: widths.map(width => `${unsplashVariant(src, width, quality)} ${width}w`).join(", "),
       sizes,
     };
   }
