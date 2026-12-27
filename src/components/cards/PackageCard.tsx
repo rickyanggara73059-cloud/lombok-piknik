@@ -111,7 +111,7 @@ export default function PackageCard({
           {product.image ? <img
 
             src={product.image ?? undefined}
-{...responsivePhoto(product.image, "(min-width: 1280px) 374px, (min-width: 1024px) calc((100vw - 128px) / 2), (min-width: 768px) calc((100vw - 96px) / 2), (min-width: 640px) calc(100vw - 64px), calc(100vw - 48px)")}
+{...responsivePhoto(product.image, "(min-width: 1280px) 374px, (min-width: 1024px) calc((100vw - 128px) / 2), (min-width: 768px) calc((100vw - 96px) / 2), (min-width: 640px) calc(100vw - 64px), calc(100vw - 48px)", 65)}
 decoding="async"
 
             alt={product.title}
