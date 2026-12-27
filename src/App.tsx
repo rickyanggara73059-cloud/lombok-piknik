@@ -21,7 +21,6 @@ import { Helmet } from "react-helmet-async";
 import { SEO } from "./config/seo";
 import { travelAgencySchema } from "./config/schema";
 import { faqSchema } from "./config/faqSchema";
-import { productSchema } from "./config/productSchema";
 
 
 function Home() {
@@ -112,14 +111,6 @@ function App() {
 
 
 
-        {productSchema.map((schema,index)=>(
-          <script
-            key={index}
-            type="application/ld+json"
-          >
-            {JSON.stringify(schema)}
-          </script>
-        ))}
 
 
       </Helmet>
