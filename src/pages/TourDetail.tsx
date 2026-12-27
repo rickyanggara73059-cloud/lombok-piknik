@@ -66,13 +66,14 @@ export default function TourDetail() {
 
 
 
-
+  const hasPublicPrice = !product.isPlaceholder && !isPriceOnRequest(product) && Number.isFinite(getTourUsdPrice(product)) && getTourUsdPrice(product) > 0;
+  
   const schema = {
 
     "@context":"https://schema.org",
 
-    "@type":"TouristTrip",
-
+    "@type": hasPublicPrice ? ["TouristTrip", "Product"] : "TouristTrip",
+    url: canonicalUrl,
     name:product.title,
 
     description:formatTourPriceText(product.description, product),
@@ -80,8 +81,9 @@ export default function TourDetail() {
     image:product.image.startsWith("/") ? `${SITE.website.replace(/\/$/, "")}${product.image}` : product.image,
 
 
-    ...(product.isPlaceholder || isPriceOnRequest(product) ? {} : { offers:{
+    ...(!hasPublicPrice ? {} : { offers:{
       "@type":"Offer",
+      url: canonicalUrl,
       price:getTourUsdPrice(product),
       priceCurrency:"USD",
       description:"Estimated USD display price; original IDR base retained."
